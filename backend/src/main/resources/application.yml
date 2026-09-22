@@ -1,0 +1,23 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  models: ${GEMINI_MODELS:gemini-3.1-flash-lite,gemini-3.6-flash}
+
+app:
+  cors:
+    allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5173}
+  history:
+    enabled: ${HISTORY_ENABLED:false}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/postgres}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:}
+    hikari:
+      # DB가 없거나 끊겨도 앱은 정상 기동되고, 핵심 매칭 기능은 영향받지 않음
+      initialization-fail-timeout: -1
+      minimum-idle: 0
+      connection-timeout: 3000
