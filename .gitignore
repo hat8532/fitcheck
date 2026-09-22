@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+*.local
+.claude/
+
+# 배포용 빌드 산출물
+backend/src/main/resources/static/
